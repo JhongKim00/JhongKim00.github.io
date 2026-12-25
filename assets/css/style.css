@@ -20,7 +20,6 @@ p{margin:0 0 12px}
 .intro{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
 .intro img{width:100%;height:auto;border-radius:6px}
 .links a{margin-right:20px;white-space:nowrap}
-.figure{display:block;width:100%;height:auto;max-width:560px;margin-top:20px;background:#fff;border-radius:6px}
 .edu{display:grid;grid-template-columns:180px 1fr;gap:8px 20px;margin:0}
 .edu dt{color:var(--muted)}.edu dd{margin:0}
 .count{font-weight:400;font-size:15px;color:var(--muted);margin-left:6px}
@@ -61,5 +60,6 @@ body{font-size:9.5pt;line-height:1.42}
 h1{font-size:20pt;margin-bottom:6pt}h2{font-size:12pt;margin:14pt 0 5pt;padding-bottom:2pt;border-bottom:1px solid var(--line);break-after:avoid}
 .authors,.venue,.count,.award{font-size:9pt}.no{font-size:9pt;line-height:1.5}
 .pubs li{grid-template-columns:36pt 1fr;padding:3pt 0;break-inside:avoid}
+.intro{grid-template-columns:92pt 1fr;gap:18pt}.intro img{width:92pt}.intro p:last-of-type{margin-bottom:0}
 .edu{grid-template-columns:110pt 1fr;gap:3pt 10pt}
 .title{font-weight:700}.title a{color:var(--fg);text-decoration:none}ul{margin:0;padding-left:14pt}}

@@ -4,8 +4,13 @@ title: CV
 permalink: /cv/
 ---
 <div class="cv">
+<div class="intro">
+  <img src="{{ '/assets/img/profile.jpg' | relative_url }}" width="660" height="660" alt="Portrait of {{ site.data.profile.name }}">
+  <div>
 {% include intro.html %} <a href="{{ me.homepage }}/">{{ me.homepage | remove: "https://" }}</a></p>
 <p class="screen"><a class="btn" href="{{ '/assets/Jaehong_Kim_CV.pdf' | relative_url }}">Download PDF</a></p>
+  </div>
+</div>
 
 {% include profile_sections.html %}
 {% for t in site.data.types %}

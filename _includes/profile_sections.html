@@ -1,4 +1,4 @@
-{%- comment -%} 홈과 CV가 함께 쓰는 연구 분야·학력. include.figure가 있으면 그림도 표시 {%- endcomment -%}
+{%- comment -%} 홈과 CV가 함께 쓰는 연구 분야·학력 {%- endcomment -%}
 <section>
 <h2>Research interests</h2>
 <ul>
@@ -6,9 +6,6 @@
   <li>{{ t | escape }}</li>
 {%- endfor %}
 </ul>
-{%- if include.figure %}
-<img class="figure" src="{{ '/assets/img/irs-system.jpg' | relative_url }}" width="1190" height="668" alt="A base station signal reflected toward user equipment by an aerial intelligent reflecting surface, with the direct beam attenuated">
-{%- endif %}
 </section>
 
 <section>
