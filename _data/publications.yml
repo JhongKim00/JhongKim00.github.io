@@ -413,10 +413,9 @@
   location: "Yongpyung, Korea"
   date: "2025-02"
 
-# 확인: 제목의 SRN은 원본 그대로(SNR 오타로 보임)
 - type: DC
   authors: ["H. Oh", "S. Hong", "J. Kim", "E.-R. Jeong", "J. Joung"]
-  title: "고속 이동체 TDD 시스템을 위한 순환 신경망 기반 상향링크 다중 심볼 SRN 예측"
+  title: "고속 이동체 TDD 시스템을 위한 순환 신경망 기반 상향링크 다중 심볼 SNR 예측"
   venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
   location: "Yongpyung, Korea"
   date: "2025-02"
@@ -545,7 +544,6 @@
   location: "Songdo, Korea"
   date: "2021-11"
 
-# 확인: J. Kim이 두 명(3·4번째). 본인 순서 미확인: 4번째라면 me: 4 로 수정
 - type: DC
   authors: ["Y. You", "Y. Choi", "J. Kim", "J. Kim", "J. Joung"]
   me: 3
