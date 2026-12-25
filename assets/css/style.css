@@ -62,4 +62,4 @@ h1{font-size:20pt;margin-bottom:6pt}h2{font-size:12pt;margin:14pt 0 5pt;padding-
 .authors,.venue,.count,.award{font-size:9pt}.no{font-size:9pt;line-height:1.5}
 .pubs li{grid-template-columns:36pt 1fr;padding:3pt 0;break-inside:avoid}
 .edu{grid-template-columns:110pt 1fr;gap:3pt 10pt}
-.title a{color:var(--fg);text-decoration:none}ul{margin:0;padding-left:14pt}}
+.title{font-weight:700}.title a{color:var(--fg);text-decoration:none}ul{margin:0;padding-left:14pt}}
