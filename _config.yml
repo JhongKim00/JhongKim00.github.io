@@ -1,0 +1,10 @@
+title: Jaehong Kim
+description: Ph.D. candidate, Chung-Ang University. Reconfigurable intelligent surfaces and space-time coding.
+url: "https://jhongkim00.github.io"
+baseurl: ""
+lang: en
+
+# 연구실적 저자 목록에서 굵게 표시할 본인 이름
+author_short: "J. Kim"
+
+exclude: [Gemfile, Gemfile.lock, vendor, scripts, exports, README.md]

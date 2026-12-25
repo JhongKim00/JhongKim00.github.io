@@ -1,0 +1,15 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+---
+<h1>Publications</h1>
+{%- assign heads = "IJ:International journals,DJ:Domestic journals,IC:International conferences,DC:Domestic conferences,PT:Patents" | split: "," %}
+<ul class="toc">
+{%- for h in heads -%}{%- assign t = h | split: ":" -%}{%- assign n = site.data.publications | where: "type", t[0] | size %}
+<li><a href="#{{ t[0] }}">{{ t[1] }}</a> {{ n }}</li>
+{%- endfor %}
+</ul>
+{% for h in heads -%}{%- assign t = h | split: ":" -%}{%- assign type = t[0] -%}{%- assign heading = t[1] -%}
+{% include section.html type=type heading=heading %}
+{% endfor %}

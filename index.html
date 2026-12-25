@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<div class="intro">
+  <img src="{{ '/assets/img/profile.jpg' | relative_url }}" width="660" height="660" alt="Portrait of Jaehong Kim">
+  <div>
+    <h1>Jaehong Kim</h1>
+    <p>Ph.D. candidate<br>
+    Dept. of Electrical and Electronics Engineering, Chung-Ang University<br>
+    <a href="https://sites.google.com/view/wisys">Intelligent Wireless Systems Lab.</a></p>
+    <p class="links"><a href="mailto:kjhct9606@cau.ac.kr">kjhct9606@cau.ac.kr</a> <a href="https://scholar.google.com/citations?user=idQgpugAAAAJ&amp;hl=ko">Google Scholar</a></p>
+  </div>
+</div>
+
+<section>
+<h2>Research interests</h2>
+<ul>
+  <li>Reconfigurable intelligent surface (RIS)</li>
+  <li>Space-time code (STC)</li>
+</ul>
+<img class="figure" src="{{ '/assets/img/irs-system.jpg' | relative_url }}" width="1190" height="668" alt="A base station signal reflected toward user equipment by an aerial intelligent reflecting surface, with the direct beam attenuated">
+</section>
+
+<section>
+<h2>Education</h2>
+<dl class="edu">
+  <dt>Mar. 2023 – present</dt><dd>Ph.D. candidate, Electrical and Electronics Engineering, Chung-Ang University, Seoul, Korea</dd>
+  <dt>Mar. 2021 – Feb. 2023</dt><dd>M.S., Electrical and Electronics Engineering, Chung-Ang University, Seoul, Korea</dd>
+  <dt>Mar. 2015 – Feb. 2021</dt><dd>B.S., Electrical and Electronics Engineering, Chung-Ang University, Seoul, Korea</dd>
+</dl>
+</section>
+
+<section>
+<h2>Recent publications</h2>
+{% include sorted.html types="IJ,DJ,IC,DC" -%}
+<ol class="pubs plain">
+{%- for k in order limit: 5 -%}
+{%- assign i = k | split: "_" | last | plus: 0 -%}{%- assign p = site.data.publications[i] %}
+<li><div>{% include pub.html p=p %}</div></li>
+{%- endfor %}
+</ol>
+<p><a href="{{ '/publications/' | relative_url }}">All publications and patents</a></p>
+</section>

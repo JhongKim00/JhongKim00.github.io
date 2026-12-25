@@ -1,0 +1,24 @@
+{%- include sorted.html types=include.type -%}
+{%- assign total = order.size -%}
+{%- assign first = 0 -%}
+{%- for k in order -%}
+{%- assign i = k | split: "_" | last | plus: 0 -%}{%- assign p = site.data.publications[i] -%}
+{%- assign a1 = p.authors | first -%}
+{%- if p.me == 1 -%}{%- assign first = first | plus: 1 -%}{%- elsif p.me == nil and a1 == site.author_short -%}{%- assign first = first | plus: 1 -%}{%- endif -%}
+{%- endfor %}
+<section id="{{ include.type }}">
+<h2>{{ include.heading }} <span class="count">{{ total }}{% if include.type != "PT" %} · {{ first }} as first author{% endif %}</span></h2>
+{%- assign year = "" -%}
+{%- for k in order -%}
+{%- assign i = k | split: "_" | last | plus: 0 -%}{%- assign p = site.data.publications[i] -%}
+{%- assign y = k | slice: 0, 4 -%}
+{%- if y != year -%}
+{%- unless forloop.first %}</ol>{% endunless %}
+<h3>{{ y }}</h3>
+<ol class="pubs">
+{%- assign year = y -%}
+{%- endif %}
+<li><span class="no">{% if include.type != "PT" %}{{ include.type }}{% endif %}{{ total | minus: forloop.index0 }}</span><div>{% include pub.html p=p %}</div></li>
+{%- if forloop.last %}</ol>{% endif -%}
+{%- endfor %}
+</section>

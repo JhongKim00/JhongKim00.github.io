@@ -1,0 +1,14 @@
+{%- comment -%}
+include.types("IJ" 또는 "IJ,DJ")에 속한 실적을 최신순으로 정렬해, 데이터 파일 내 위치(0부터)를 `order` 배열로 만든다.
+정렬 키: 날짜 + (파일에서 위일수록 큰 값) + 위치
+{%- endcomment -%}
+{%- assign wanted = include.types | split: "," -%}
+{%- capture keys -%}
+{%- for p in site.data.publications -%}
+{%- if wanted contains p.type -%}
+{%- assign d = p.date | append: "" | slice: 0, 10 -%}{%- if d.size == 7 -%}{%- assign d = d | append: "-00" -%}{%- endif -%}
+{{ d }}_{{ 99999 | minus: forloop.index0 }}_{{ forloop.index0 }},
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign order = keys | strip | split: "," | sort | reverse -%}

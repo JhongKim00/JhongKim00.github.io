@@ -1,0 +1,33 @@
+{%- comment -%} 실적 한 건의 서지사항. include.p {%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign months = "Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec." | split: "," -%}
+{%- assign me = p.me | default: 0 -%}
+{%- if me == 0 -%}{%- for a in p.authors -%}{%- if a == site.author_short -%}{%- assign me = forloop.index -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+<span class="title">{% if p.url %}<a href="{{ p.url | escape }}">{{ p.title | escape }}</a>{% else %}{{ p.title | escape }}{% endif %}</span>
+{%- if p.authors %}
+<span class="authors">
+{%- for a in p.authors -%}
+{%- unless forloop.first -%}{%- if p.authors.size > 2 -%}, {% else %} {% endif -%}{%- if forloop.last -%}and {% endif -%}{%- endunless -%}
+{%- if forloop.index == me -%}<strong>{{ a | escape }}</strong>{%- else -%}{{ a | escape }}{%- endif -%}
+{%- endfor -%}
+</span>
+{%- endif %}
+<span class="venue">
+{%- assign ds = p.date | append: "" -%}
+{%- assign mi = ds | slice: 5, 2 | plus: 0 | minus: 1 -%}
+{%- if p.type == "PT" -%}
+Application no. {{ p.application_no }}, {{ months[mi] }} {{ ds | slice: 8, 2 | plus: 0 }}, {{ ds | slice: 0, 4 }}
+{%- if p.registration_no -%}
+{%- assign rs = p.registration_date | append: "" -%}{%- assign ri = rs | slice: 5, 2 | plus: 0 | minus: 1 -%}
+<br>Registration no. {{ p.registration_no }}{% if rs != "" %}, {{ months[ri] }} {{ rs | slice: 8, 2 | plus: 0 }}, {{ rs | slice: 0, 4 }}{% endif %}
+{%- endif -%}
+{%- else -%}
+<em>{{ p.venue | escape }}</em>
+{%- if p.volume -%}, vol. {{ p.volume }}{%- endif -%}
+{%- if p.number -%}, no. {{ p.number }}{%- endif -%}
+{%- if p.pages -%}, pp. {{ p.pages | replace: "-", "–" }}{%- endif -%}
+{%- if p.location -%}, {{ p.location | escape }}{%- endif -%}
+, {{ months[mi] }} {{ ds | slice: 0, 4 }}
+{%- endif -%}
+</span>
+{%- if p.award %} <span class="award">{{ p.award | escape }}</span>{% endif -%}

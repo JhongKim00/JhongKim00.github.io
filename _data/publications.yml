@@ -1,0 +1,609 @@
+# 연구실적 DB: 홈페이지와 엑셀/CSV가 모두 이 파일을 읽는다.
+#
+# 새 실적 추가: 해당 유형 구역의 맨 위에 한 건을 붙여 넣는다. 번호·건수·정렬은 자동.
+#
+# - type: IJ                      # IJ 국제학술지 / DJ 국내학술지 / IC 국제학회 / DC 국내학회 / PT 특허
+#   authors: ["J. Kim", "J. Joung"]
+#   title: "논문 제목"
+#   venue: "IEEE Trans. Veh. Technol."
+#   volume: "75"                  # 없는 항목은 줄을 지운다
+#   number: "4"
+#   pages: "1-10"
+#   location: "Jeju, Korea"       # 학회만
+#   date: "2026-07"               # 연-월. 특허는 출원일 "2026-07-15"
+#   url: "https://..."
+#   award: "우수논문상"
+#   me: 4                         # J. Kim이 두 명 이상일 때만: 본인이 몇 번째 저자인지
+#
+# 특허: title, date(출원일), application_no, registration_no, registration_date
+# 같은 달 실적은 파일에서 위에 있는 것이 더 최신(큰 번호)이 된다.
+
+
+# ===== IJ 국제학술지 =====
+
+- type: IJ
+  authors: ["T. Choi", "J. Kim", "H.-G. Lee", "K. Adachi", "J. Joung"]
+  title: "DOA-based hybrid reconfigurable intelligent surface phase-shift design for achievable rate enhancement"
+  venue: "IEEE Trans. Veh. Technol."
+  volume: "75"
+  number: "7"
+  pages: "15148-15153"
+  date: "2026-07"
+  url: "https://ieeexplore.ieee.org/document/11344820"
+
+- type: IJ
+  authors: ["J. Kim", "H.-G. Lee", "J. Joung", "Y. Zeng"]
+  title: "Coverage partitioning for aerial intelligent reflecting surface phase mapping methods"
+  venue: "IEEE Trans. Veh. Technol."
+  volume: "75"
+  number: "4"
+  date: "2026-04"
+  url: "https://ieeexplore.ieee.org/document/11202741"
+
+- type: IJ
+  authors: ["J. Kim", "H.-G. Lee", "J. Choi", "C. Yuen", "J. Joung"]
+  title: "Greedy-based scheduler for multiuser space-time line coded systems"
+  venue: "IEEE Trans. Veh. Technol."
+  volume: "75"
+  number: "4"
+  date: "2026-04"
+  url: "https://ieeexplore.ieee.org/document/11190086"
+
+- type: IJ
+  authors: ["J. Kim", "S.-J. Hong", "K. Adachi", "J. Zhao", "E.-R. Jeong", "J. Joung"]
+  title: "Transmit antenna selection using gated recurrent units for UAV-to-LEO satellite communications"
+  venue: "IEEE Trans. Veh. Technol."
+  volume: "74"
+  number: "10"
+  pages: "16459-16464"
+  date: "2025-10"
+  url: "https://ieeexplore.ieee.org/abstract/document/11006380"
+
+# 확인: 원본 Publications 페이지는 2024년. Home 페이지와 Crossref(vol. 73 no. 3)는 2025년 3월
+- type: IJ
+  authors: ["H.-G. Lee", "J. Kim", "J. Zhao", "J. Joung"]
+  title: "Single-tone-based channel estimation method for OTFS systems"
+  venue: "IEEE Trans. Commun."
+  volume: "73"
+  number: "3"
+  pages: "1638-1651"
+  date: "2025-03"
+  url: "https://ieeexplore.ieee.org/abstract/document/10666708"
+
+- type: IJ
+  authors: ["J. Kim", "J. Oh", "E.-R. Jeong", "J. Joung"]
+  title: "Convolutional neural network-based transmit antenna selection for UAV-ground station communications with time-varying channels"
+  venue: "ICT Express"
+  volume: "10"
+  number: "1"
+  pages: "90-96"
+  date: "2024-02"
+  url: "https://www.sciencedirect.com/science/article/pii/S2405959523000838?via%3Dihub"
+
+- type: IJ
+  authors: ["S. Kim", "H.-G. Lee", "S. Lee", "J. Kim", "J. Joung", "J. Kim"]
+  me: 4
+  title: "Single-user SFLC-OFDM system realization based on channel reciprocity recovery"
+  venue: "IEEE Access"
+  volume: "11"
+  pages: "109082-109094"
+  date: "2023-10"
+  url: "https://ieeexplore.ieee.org/document/10271287"
+
+- type: IJ
+  authors: ["K. Kim", "J. Kim", "H.-G. Lee", "J. Choi", "J. Fan", "J. Joung"]
+  title: "UAV chasing based on YOLOv3 and object tracker for counter UAV systems"
+  venue: "IEEE Access"
+  volume: "11"
+  pages: "34659-34673"
+  date: "2023-04"
+  url: "https://ieeexplore.ieee.org/document/10092578"
+
+- type: IJ
+  authors: ["J. Kim", "H. Yu", "X. Kang", "J. Joung"]
+  title: "Discrete phase shifts of intelligent reflecting surface systems considering network overhead"
+  venue: "Entropy"
+  volume: "24"
+  number: "12"
+  pages: "1-20"
+  date: "2022-11"
+  url: "https://doi.org/10.3390/e24121753"
+
+- type: IJ
+  authors: ["J. Kim", "J. Choi", "J. Joung", "Y.-C. Liang"]
+  title: "Modified block coordinate descent method for intelligent reflecting surface-aided space-time line coded systems"
+  venue: "IEEE Wireless Commun. Lett."
+  volume: "11"
+  number: "9"
+  pages: "1820-1824"
+  date: "2022-09"
+  url: "https://ieeexplore.ieee.org/abstract/document/9795680"
+
+- type: IJ
+  authors: ["J. Kim", "J. Joung", "K. Lim"]
+  title: "Intelligent reflecting surface-aided space-time line coded systems"
+  venue: "IEEE Wireless Commun. Lett."
+  volume: "11"
+  number: "2"
+  pages: "245-249"
+  date: "2022-02"
+  url: "https://ieeexplore.ieee.org/abstract/document/9598882"
+
+- type: IJ
+  authors: ["J. Kim", "W.-Y. Shin", "X. Kang", "H. L. Lee", "J. Joung"]
+  title: "Revisiting information detection and energy harvesting: A power splitting-based approach"
+  venue: "Entropy"
+  volume: "22"
+  number: "12"
+  pages: "1-16"
+  date: "2020-11"
+  url: "https://www.mdpi.com/1099-4300/22/12/1341"
+
+
+# ===== DJ 국내학술지 =====
+
+- type: DJ
+  authors: ["T. Choi", "J. Kim", "J. Joung"]
+  title: "시공간 선 부호 호핑 시스템 보안 전송률 향상을 위한 부호화 규칙 후보군 설계"
+  venue: "J. Korean Inst. Commun. Info. Sci. (J-KICS)"
+  volume: "50"
+  number: "7"
+  pages: "1058-1068"
+  date: "2025-07"
+
+- type: DJ
+  authors: ["J. Kim", "J. Joung"]
+  title: "이중 시공간 선 부호화 시스템 전송률 증대를 위한 채널 셔플링 행렬 및 디-셔플링 기법"
+  venue: "J. Korean Inst. Commun. Info. Sci. (J-KICS)"
+  volume: "49"
+  number: "10"
+  pages: "1358-1367"
+  date: "2024-10"
+  url: "https://journal.kics.or.kr/digital-library/101337"
+  award: "우수논문선정"
+
+- type: DJ
+  authors: ["K. Kim", "S. Kim", "J.-Y. Lee", "J. Kim", "J. Joung"]
+  title: "OPC UA 미들웨어를 탑재한 5G 이동통신 단말 개발 및 지능형 공장환경을 위한 검증"
+  venue: "J. Institute of Electronics and Information Engineering (IEIE)"
+  volume: "61"
+  number: "1"
+  pages: "9-20"
+  date: "2024-01"
+
+# 확인: 원본은 Jul. 2022. 47권 10호이고 원본 링크도 J-KICS-202210이므로 10월
+- type: DJ
+  authors: ["J. Kim", "J. Joung"]
+  title: "시공간 선 부호 시스템을 위한 격자 기반 IRS 위상 할당 기법"
+  venue: "J. Korean Inst. Commun. Info. Sci. (J-KICS)"
+  volume: "47"
+  number: "10"
+  pages: "1457-1467"
+  date: "2022-10"
+  url: "http://kics.mireene.co.kr/Journal/J-KICS-202210/index.html#page=17"
+
+- type: DJ
+  authors: ["S. Kim", "H.-G. Lee", "S.-M. Lee", "J. Kim", "J. Kim", "J. Joung"]
+  me: 4
+  title: "소프트웨어 모뎀 시공간 선 부호화 시스템의 채널 대칭성을 위한 CFO·STO·SCO 추정, 보상 기법"
+  venue: "J. Korean Inst. Commun. Info. Sci. (J-KICS)"
+  volume: "47"
+  number: "9"
+  pages: "1381-1397"
+  date: "2022-09"
+  url: "https://www.kics.or.kr/html/?pmode=BnewJournal&page=1&smode=view&seq=3661&searchValue=&searchTitle=strTitle"
+
+- type: DJ
+  authors: ["J. Kim", "J. Joung", "J. Choi", "J. Kim"]
+  me: 1
+  title: "지능형 반사 표면을 활용한 다중 입·출력 시공간 선 부호화 시스템"
+  venue: "Magazine of the IEIE"
+  volume: "49"
+  number: "5"
+  pages: "38-48"
+  date: "2022-05"
+  url: "https://paper.cricit.kr/user/listview/ieie2018/cart_cmag.asp?URL=files/filename%3Fnum%3D244173%26db%3DCMAG&dn=244173&db=CMAG&usernum=0&seid="
+
+- type: DJ
+  authors: ["J. Kim", "J. Joung"]
+  title: "Greedy-based quantized phase control for IRS-STLC systems"
+  venue: "J. Korean Inst. Commun. Info. Sci. (J-KICS)"
+  volume: "47"
+  number: "1"
+  pages: "188-197"
+  date: "2022-01"
+  url: "http://kics.mireene.co.kr/Journal/J-KICS-202201/index.html#page=192"
+
+
+# ===== IC 국제학회 =====
+
+# 확인: 원본은 Jan 2025. Crossref 기준 ICOIN 2026(하노이, 2026-01-14~16)
+- type: IC
+  authors: ["J. Kim", "T. Choi", "J. Joung"]
+  title: "Received SNR comparison of hybrid RIS phase shift methods based on channel and DOA estimations"
+  venue: "Proc. Int. Conf. Info. Netw. (ICOIN)"
+  location: "Hanoi, Vietnam"
+  date: "2026-01"
+
+- type: IC
+  authors: ["J. Kim", "J. Joung"]
+  title: "Movable antenna-assisted integrated single-target passive sensing and multiuser communication systems"
+  venue: "Proc. IEEE VTS Asia Pacific Wireless Comm. Symposium (APWCS)"
+  location: "Tokyo, Japan"
+  date: "2025-08"
+
+- type: IC
+  authors: ["T. Choi", "J. Kim", "J. Joung"]
+  title: "Received signal-to-noise ratio evaluation for hybrid intelligent reflecting array systems"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  pages: "427-428"
+  location: "Osaka, Japan"
+  date: "2025-02"
+
+- type: IC
+  authors: ["J. Kim", "M. G. Sung", "J. Joung"]
+  title: "Received signal strength interpolation method for one-dimensional movable antenna positioning"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  pages: "85-86"
+  location: "Osaka, Japan"
+  date: "2025-02"
+
+- type: IC
+  authors: ["J. Kim", "J. Joung"]
+  title: "Intelligent reflecting array phase mapping method with one-dimensional coverage partitioning"
+  venue: "Proc. Int. Conf. Info. Netw. (ICOIN)"
+  pages: "80-82"
+  location: "Chiang Mai, Thailand"
+  date: "2025-01"
+
+- type: IC
+  authors: ["J. Kim", "J. Joung", "J. Choi"]
+  title: "Received SNR lower bound derivation of channel shuffling double space–time line coded systems"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  pages: "1355-1357"
+  location: "Taipei, Taiwan"
+  date: "2024-01"
+
+- type: IC
+  authors: ["T. Choi", "J. Kim", "J. Joung"]
+  title: "Weighted sum-rate comparisons in IRS-aided STLC systems considering signaling overhead"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  pages: "1352-1354"
+  location: "Taipei, Taiwan"
+  date: "2024-01"
+
+- type: IC
+  authors: ["J. Kim", "J. Joung", "E.-R. Jeong"]
+  title: "Transmit antenna selection using CNN-based multiclass classification with linear interpolation of wideband channels"
+  venue: "Proc. Int. Conf. Ubiq. Future Net. (ICUFN)"
+  pages: "222-224"
+  location: "Paris, France"
+  date: "2023-07"
+
+- type: IC
+  authors: ["K. Kim", "J. Kim", "H.-G. Lee", "J. Joung"]
+  title: "Various object trackers for UAV chasing of counter UAV systems"
+  venue: "Proc. Int. Conf. Ubiq. Future Net. (ICUFN)"
+  pages: "294-296"
+  location: "Paris, France"
+  date: "2023-07"
+
+- type: IC
+  authors: ["H.-G. Lee", "K. Kim", "J. Kim", "J. Joung"]
+  title: "Enhancing channel estimation accuracy in OTFS systems via single-tone parameter inference"
+  venue: "Proc. International Technical Conference on Circuits Systems, Computers and Communications (ITC-CSCC)"
+  pages: "1-2"
+  location: "Jeju, South Korea"
+  date: "2023-06"
+
+- type: IC
+  authors: ["H.-G. Lee", "J. Kim", "J. Joung", "J. Choi"]
+  title: "Frequency-varying Doppler shift effect on wideband orthogonal time-frequency space systems"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  pages: "73-76"
+  location: "Singapore"
+  date: "2023-02"
+
+- type: IC
+  authors: ["K. Kim", "J. Kim", "J. Joung"]
+  title: "A survey on system configuration of integrated sensing and communication (ISAC) systems"
+  venue: "Proc. The 13th International Conf. ICT Convergence (ICTC)"
+  pages: "1-3"
+  location: "Jeju, South Korea"
+  date: "2022-10"
+  url: "https://ieeexplore.ieee.org/abstract/document/9952602"
+
+- type: IC
+  authors: ["J. Kim", "J. Joung", "J. Choi", "J. Kim"]
+  me: 1
+  title: "Intelligent reflecting surface for M-by-Nr space-time line coded systems"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  pages: "1-3"
+  location: "Jeju, South Korea"
+  date: "2022-02"
+  award: "Best paper awards, Bronze prize"
+
+- type: IC
+  authors: ["K. Kim", "S. Lee", "H. Kwon", "J. Choi", "Y. Choi", "J. Kim", "J. Joung"]
+  title: "Field measurement campaign on ground-to-air channels in LTE networks"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  location: "Jeju, South Korea"
+  date: "2021-01"
+  url: "https://drive.google.com/file/d/1KdsCAsKvvj19YsS9b4ZIxAAZqeaQ38dk/view?usp=sharing"
+
+- type: IC
+  authors: ["J. Kim", "Y. Choi", "J. Joung"]
+  title: "Low-complexity detection for two-user QPSK symbols by using STLC with SIC"
+  venue: "Proc. Int. Conf. Elect. Info. and Comm. (ICEIC)"
+  pages: "1-3"
+  location: "Jeju, South Korea"
+  date: "2021-01"
+  url: "https://drive.google.com/file/d/1HCFQOQ6fZjOXgwT2he_EN8QZV-ueGTO1/view?usp=sharing"
+
+
+# ===== DC 국내학회 =====
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "주변 통신 신호를 활용한 수동 레이더 시스템에서 직접 경로 간섭 완화를 위한 RIS 위상제어 기법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2026-06"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "채널 및 도래각 추정 기능을 지원하는 하이브리드 지능형 반사 표면 기반 다중 사용자 통신 시스템 성능 평가"
+  venue: "Proc. Joint Conference on Commun. and Info. (JCCI)"
+  location: "Yeosu, Korea"
+  date: "2026-04"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "하이브리드 지능형 반사 표면을 활용한 다중 사용자 통신 시스템 성능 평가"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Yongpyeong, Korea"
+  date: "2026-02"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "국소적 이동형 안테나 기반 근거리장 통신 시스템을 위한 최적 이동 영역 분할 기법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2025-06"
+
+- type: DC
+  authors: ["M. Sung", "J. Kim", "J. Joung"]
+  title: "이동형 안테나를 활용한 통합 센싱 및 통신 시스템 최신 연구 조사"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2025-06"
+
+- type: DC
+  authors: ["T. Choi", "J. Kim", "J. Joung"]
+  title: "하이브리드 지능형 반사 배열 시스템을 위한 최적 하이브리드 소자 수 검증"
+  venue: "Proc. Joint Conference on Commun. and Info. (JCCI)"
+  location: "Sokcho, Korea"
+  date: "2025-04"
+
+- type: DC
+  authors: ["M. Sung", "J. Kim", "J. Joung"]
+  title: "국소적 이동형 안테나 배열에 따른 신호 대 잡음비 성능 평가"
+  venue: "Proc. Joint Conference on Commun. and Info. (JCCI)"
+  location: "Sokcho, Korea"
+  date: "2025-04"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "이동형 안테나 기반 수동 감지 및 통신 시스템을 위한 안테나 위치 최적화 기법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Yongpyung, Korea"
+  date: "2025-02"
+
+- type: DC
+  authors: ["T. Choi", "J. Kim", "J. Joung"]
+  title: "하이브리드 지능형 반사 배열의 운용 방식에 따른 수신 신호 대 잡음비 비교"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Yongpyung, Korea"
+  date: "2025-02"
+
+- type: DC
+  authors: ["M. Sung", "J. Kim", "J. Joung"]
+  title: "이동형 안테나 위치 최적화를 위한 도래각 추정 기반 채널 재구성 기법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Yongpyung, Korea"
+  date: "2025-02"
+
+# 확인: 제목의 SRN은 원본 그대로(SNR 오타로 보임)
+- type: DC
+  authors: ["H. Oh", "S. Hong", "J. Kim", "E.-R. Jeong", "J. Joung"]
+  title: "고속 이동체 TDD 시스템을 위한 순환 신경망 기반 상향링크 다중 심볼 SRN 예측"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Yongpyung, Korea"
+  date: "2025-02"
+
+- type: DC
+  authors: ["J. Lee", "D. Yun", "H. Oh", "J. Kim", "J. Joung"]
+  title: "수신 신호 세기 보간을 통한 이동형 안테나 최적 포트 탐색 방법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Yongpyung, Korea"
+  date: "2025-02"
+
+- type: DC
+  authors: ["K. Moon", "K. Lee", "H. Oh", "J. Kim", "J. Joung"]
+  title: "다중 사용자 물리 계층 보안을 위한 유전 알고리즘 기반 송신 안테나 할당 기법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Yongpyung, Korea"
+  date: "2025-02"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "지능형 반사표면 위상 매핑 시스템을 위한 Lloyd 알고리즘 기반 테셀레이션 설계"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2024-06"
+
+- type: DC
+  authors: ["T. Choi", "J. Kim", "J. Joung"]
+  title: "하이브리드 지능형 반사 표면 시스템을 위한 합성곱 신경망 기반 위상제어 기법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2024-06"
+
+- type: DC
+  authors: ["H.-G. Lee", "J. Kim", "J. Joung"]
+  title: "단일톤 기반 OTFS 시스템 채널 추정 오버헤드에 따른 통신 성능 평가"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2024-06"
+
+- type: DC
+  authors: ["T. Choi", "J. Kim", "J. Choi", "J.-Y. Kim", "J. Joung"]
+  title: "지능형 반사 표면을 활용한 시공간 선 부호 시스템에서 시그널링 오버헤드를 고려한 데이터 전송률 비교"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Fall"
+  location: "Gyeongju, Korea"
+  date: "2023-11"
+
+- type: DC
+  authors: ["H.-G. Lee", "K. Kim", "J. Kim", "J. Joung"]
+  title: "Single-tone-based channel estimation for orthogonal time-frequency-space systems"
+  venue: "Proc. Summer Annual Conference of IEIE 2023"
+  location: "Jeju, Korea"
+  date: "2023-06"
+
+- type: DC
+  authors: ["T. Ha", "J. Kim", "J. Joung"]
+  title: "Deep Q-network-based SNR threshold design for decode-and-forward relay association"
+  venue: "Proc. Summer Annual Conference of IEIE 2023"
+  location: "Jeju, Korea"
+  date: "2023-06"
+
+- type: DC
+  authors: ["T. Choi", "J. Kim", "J. Joung"]
+  title: "Deep Q-network-based intelligent reflecting surface phase shift method for space-time line coded systems"
+  venue: "Proc. Summer Annual Conference of IEIE 2023"
+  location: "Jeju, Korea"
+  date: "2023-06"
+
+- type: DC
+  authors: ["J. Kim", "H. Kim", "E.-R. Jeong", "J. Joung"]
+  title: "Convolutional neural network-based transmit antenna selection method for time-varying UAV communication systems"
+  venue: "Proc. Summer Annual Conference of IEIE 2023"
+  location: "Jeju, Korea"
+  date: "2023-06"
+
+- type: DC
+  authors: ["J. Kim", "K. Kim", "J. Joung"]
+  title: "Greedy-based user selection method for multiuser space-time line coded systems"
+  venue: "Proc. Joint Conference on Commun. and Info. (JCCI)"
+  location: "Yeosu, South Korea"
+  date: "2023-04"
+
+- type: DC
+  authors: ["K. Kim", "J. Kim", "H. Lee", "J. Joung", "J. Kim"]
+  me: 2
+  title: "Mx2 시공간 선 부호 시스템 공간 다이버시티 이득 분석"
+  venue: "Proc. Summer Annual Conference of IEIE 2022"
+  location: "Jeju, Korea"
+  date: "2022-06"
+  award: "우수논문상"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung", "J. Choi"]
+  title: "Modified BCD-based IRS phase shift method for space-time line coded systems"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2022-06"
+
+- type: DC
+  authors: ["K. Kim", "J. Kim", "J. Joung"]
+  title: "NSE beamforming vector design under SCNR constraint for MU-MIMO ISAC systems"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2022-06"
+  award: "우수논문상"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "Non-uniform grid-based IRS-phase mapping method for STLC systems"
+  venue: "Proc. Joint Conference on Commun. and Info. (JCCI)"
+  location: "Sokcho, South Korea"
+  date: "2022-04"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung", "J. Kim"]
+  me: 1
+  title: "낮은 채널 추정 및 시그널링 오버헤드를 갖는 격자 위치 기반 공중 IRS 위상 mapping 기법"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Winter"
+  location: "Pyeongchang, Korea"
+  date: "2022-02"
+  url: "https://www.dbpia.co.kr/pdf/pdfView.do?nodeId=NODE11048057&googleIPSandBox=false&mark=0&useDate=&ipRange=false&accessgl=Y&language=ko_KR&hasTopBanner=true"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "IRS-STLC 시스템 제어 신호 오버헤드를 고려한 greedy 기반 양자화 위상제어"
+  venue: "Proc. Autumn Annual Conference of IEEK 2021"
+  location: "Songdo, Korea"
+  date: "2021-11"
+
+# 확인: J. Kim이 두 명(3·4번째). 본인 순서 미확인: 4번째라면 me: 4 로 수정
+- type: DC
+  authors: ["Y. You", "Y. Choi", "J. Kim", "J. Kim", "J. Joung"]
+  me: 3
+  title: "SDR을 활용한 무선 채널 상관시간 측정"
+  venue: "Proc. Summer Annual Conference of IEEK 2021"
+  location: "Jeju, Korea"
+  date: "2021-06"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "IRS-STLC 시스템을 위한 greedy 기반 양자화 위상제어"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Jeju, Korea"
+  date: "2021-06"
+  award: "한국광기술원 원장상 수상"
+
+- type: DC
+  authors: ["J. Kim", "J. Joung"]
+  title: "시공간 선 부호 시스템을 위한 RIS 위상제어"
+  venue: "Proc. Joint Conference on Commun. and Info. (JCCI)"
+  location: "Pusan, Korea"
+  date: "2021-04"
+
+- type: DC
+  authors: ["Y. J. Choi", "J. Kim", "J. Joung"]
+  title: "SDR을 활용한 단일 송수신 안테나 무선통신 시스템 구현"
+  venue: "Proc. Korea Inf. Commun. Soc. (KICS), Summer"
+  location: "Yongpyung, Korea"
+  date: "2020-08"
+
+
+# ===== PT 특허 =====
+
+- type: PT
+  title: "다중 사용자 시공간 선 부호화 시스템 및 이에 있어서 저복잡도 스케줄링 방법"
+  date: "2025-03-17"
+  application_no: "10-2025-0034011"
+
+- type: PT
+  title: "다중 사용자 시공간 선 부호화 개선을 통한 사용자 전송률 조절 방법"
+  date: "2023-11-29"
+  application_no: "10-2023-0169519"
+
+- type: PT
+  title: "훈련 오버헤드가 낮은 시공간 부호화 기반 대규모 다중 안테나 중계 시스템"
+  date: "2023-11-24"
+  application_no: "10-2023-0165657"
+
+- type: PT
+  title: "다중 시공간 선 부호화 전송을 위한 저 복잡도 사전부호화 시스템 및 방법"
+  date: "2022-10-24"
+  application_no: "10-2022-0137737"
+  registration_no: "10-2834231"
+  registration_date: "2025-07-10"
+
+- type: PT
+  title: "MBCD 알고리즘을 이용한 지능형 반사 표면 위상 제어 장치 및 방법"
+  date: "2022-09-08"
+  application_no: "10-2022-0114006"
+  registration_no: "10-2797350"
+  registration_date: "2025-04-14"
