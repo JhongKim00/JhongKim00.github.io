@@ -1,0 +1,21 @@
+{%- comment -%} 홈과 CV가 함께 쓰는 연구 분야·학력. include.figure가 있으면 그림도 표시 {%- endcomment -%}
+<section>
+<h2>Research interests</h2>
+<ul>
+{%- for t in site.data.profile.interests %}
+  <li>{{ t | escape }}</li>
+{%- endfor %}
+</ul>
+{%- if include.figure %}
+<img class="figure" src="{{ '/assets/img/irs-system.jpg' | relative_url }}" width="1190" height="668" alt="A base station signal reflected toward user equipment by an aerial intelligent reflecting surface, with the direct beam attenuated">
+{%- endif %}
+</section>
+
+<section>
+<h2>Education</h2>
+<dl class="edu">
+{%- for e in site.data.profile.education %}
+  <dt>{{ e.period | escape }}</dt><dd>{{ e.text | escape }}</dd>
+{%- endfor %}
+</dl>
+</section>

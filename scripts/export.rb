@@ -7,7 +7,7 @@ require "yaml"; require "csv"; require "date"; require "tmpdir"; require "fileut
 
 ROOT  = File.expand_path("..", __dir__)
 NAMES = { "IJ"=>"국제학술지", "DJ"=>"국내학술지", "IC"=>"국제학회", "DC"=>"국내학회", "PT"=>"특허" }
-FIELDS = %w[type authors me title venue volume number pages location date url award application_no registration_no registration_date]
+FIELDS = %w[type authors me title venue volume number pages location date url award application_no registration_no registration_date doi pdf code]
 load_yaml = ->(f) { s = File.read(File.join(ROOT, f)); YAML.respond_to?(:unsafe_load) ? YAML.unsafe_load(s) : YAML.load(s) }
 SELF_NAME = load_yaml.("_config.yml")["author_short"]
 pubs = load_yaml.("_data/publications.yml")
@@ -28,6 +28,8 @@ pubs.each_with_index do |p, i|
   errors << "#{tag}: date 형식은 #{patent ? '"2026-07-15"' : '"2026-07"'}" unless valid
   unknown = p.keys - FIELDS
   errors << "#{tag}: 모르는 항목 #{unknown.join(", ")}" unless unknown.empty?
+  errors << "#{tag}: doi는 https://doi.org/ 없이 \"10.xxxx/...\" 형식" if p["doi"] && p["doi"].to_s !~ %r{\A10\.\d{4,}/\S+\z}
+  %w[url pdf code].each { |k| errors << "#{tag}: #{k}는 http로 시작하는 주소여야 함" if p[k] && p[k].to_s !~ %r{\Ahttps?://\S+\z} }
   if patent
     errors << "#{tag}: application_no 없음" unless p["application_no"]
   else
@@ -41,11 +43,12 @@ pubs.each_with_index do |p, i|
     errors << "#{tag}: venue 없음" unless p["venue"]
   end
 end
+pubs.select { |p| p["doi"] }.group_by { |p| p["doi"].downcase }.each { |k, v| errors << "같은 doi가 #{v.size}건: #{k}" if v.size > 1 }
 pubs.group_by { |p| [p["type"], p["title"]] }.each { |k, v| errors << "중복: #{k.join(" ")}" if v.size > 1 }
 abort("데이터 오류 #{errors.size}건\n- " + errors.join("\n- ")) unless errors.empty?
 
 # ---- 정렬·번호 (홈페이지 _includes/sorted.html 과 같은 규칙) ----
-HEAD = %w[번호 구분 제목 저자 저자수 본인순서 제1저자 학술지/학술대회 권 호 시작페이지 끝페이지 개최지 연도 월 게재/발표/출원일 링크 수상 출원번호 등록번호 등록일]
+HEAD = %w[번호 구분 제목 저자 저자수 본인순서 제1저자 학술지/학술대회 권 호 시작페이지 끝페이지 개최지 연도 월 게재/발표/출원일 링크 수상 출원번호 등록번호 등록일 DOI PDF 코드]
 rows = NAMES.keys.flat_map do |t|
   list = pubs.each_with_index.select { |p, _| p["type"] == t }
              .sort_by { |p, i| d = p["date"].to_s; [d.size == 7 ? d + "-00" : d, -i] }.reverse
@@ -54,7 +57,7 @@ rows = NAMES.keys.flat_map do |t|
     from, to = p["pages"].to_s.split(/[-–]/); d = p["date"].to_s
     ["#{t}#{list.size - n}", NAMES[t], p["title"], a.join(", "), a.empty? ? nil : a.size, a.empty? ? nil : me,
      a.empty? ? nil : (me == 1 ? "Y" : "N"), p["venue"], p["volume"], p["number"], from, to || from, p["location"],
-     d[0, 4].to_i, d[5, 2].to_i, d, p["url"], p["award"], p["application_no"], p["registration_no"], p["registration_date"]&.to_s]
+     d[0, 4].to_i, d[5, 2].to_i, d, p["url"], p["award"], p["application_no"], p["registration_no"], p["registration_date"]&.to_s, p["doi"], p["pdf"], p["code"]]
   end
 end
 NAMES.each { |t, n| puts "#{t} #{n}: #{pubs.count { |p| p["type"] == t }}건" }
@@ -68,7 +71,7 @@ File.write(File.join(out, "publications.csv"), "\uFEFF" + CSV.generate { |c| c <
 # ---- XLSX (외부 라이브러리 없이 최소 구성) ----
 esc = ->(s) { s.to_s.gsub("&", "&amp;").gsub("<", "&lt;").gsub(">", "&gt;").gsub('"', "&quot;") }
 col = ->(i) { i < 26 ? (65 + i).chr : (64 + i / 26).chr + (65 + i % 26).chr }
-WIDTH = [8, 11, 60, 42, 8, 9, 8, 42, 7, 7, 11, 10, 20, 7, 6, 17, 40, 24, 18, 14, 13]
+WIDTH = [8, 11, 60, 42, 8, 9, 8, 42, 7, 7, 11, 10, 20, 7, 6, 17, 40, 24, 18, 14, 13, 30, 30, 30]
 WRAP = [2, 3, 7]
 sheet = lambda do |data|
   body = ([HEAD] + data).each_with_index.map do |r, y|

@@ -1,0 +1,21 @@
+# 소개 정보: 홈 페이지와 CV(웹·PDF)가 모두 이 파일을 읽는다.
+name: Jaehong Kim
+position: Ph.D. candidate
+department: Dept. of Electrical and Electronics Engineering, Chung-Ang University
+lab: Intelligent Wireless Systems Lab.
+lab_url: https://sites.google.com/view/wisys
+email: kjhct9606@cau.ac.kr
+homepage: https://jhongkim00.github.io
+scholar: https://scholar.google.com/citations?user=idQgpugAAAAJ&hl=ko
+
+interests:
+  - Reconfigurable intelligent surface (RIS)
+  - Space-time code (STC)
+
+education:   # 최신 학력이 위
+  - period: "Mar. 2023 – present"
+    text: "Ph.D. candidate, Electrical and Electronics Engineering, Chung-Ang University, Seoul, Korea"
+  - period: "Mar. 2021 – Feb. 2023"
+    text: "M.S., Electrical and Electronics Engineering, Chung-Ang University, Seoul, Korea"
+  - period: "Mar. 2015 – Feb. 2021"
+    text: "B.S., Electrical and Electronics Engineering, Chung-Ang University, Seoul, Korea"

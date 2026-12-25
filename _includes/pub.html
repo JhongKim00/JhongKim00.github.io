@@ -3,7 +3,8 @@
 {%- assign months = "Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec." | split: "," -%}
 {%- assign me = p.me | default: 0 -%}
 {%- if me == 0 -%}{%- for a in p.authors -%}{%- if a == site.author_short -%}{%- assign me = forloop.index -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
-<span class="title">{% if p.url %}<a href="{{ p.url | escape }}">{{ p.title | escape }}</a>{% else %}{{ p.title | escape }}{% endif %}</span>
+{%- assign link = p.url -%}{%- if link == nil and p.doi -%}{%- assign link = p.doi | prepend: "https://doi.org/" -%}{%- endif -%}
+<span class="title">{% if link %}<a href="{{ link | escape }}">{{ p.title | escape }}</a>{% else %}{{ p.title | escape }}{% endif %}</span>
 {%- if p.authors %}
 <span class="authors">
 {%- for a in p.authors -%}

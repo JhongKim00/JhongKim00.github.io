@@ -11,7 +11,10 @@
 #   pages: "1-10"
 #   location: "Jeju, Korea"       # 학회만
 #   date: "2026-07"               # 연-월. 특허는 출원일 "2026-07-15"
-#   url: "https://..."
+#   url: "https://..."            # 제목에 걸 링크. 없으면 doi로 연결
+#   doi: "10.1109/TVT.2026.1234567"   # doi/pdf/code는 값이 있을 때만 버튼으로 표시
+#   pdf: "https://..."            # 공개해도 되는 PDF 주소만
+#   code: "https://github.com/..."
 #   award: "우수논문상"
 #   me: 4                         # J. Kim이 두 명 이상일 때만: 본인이 몇 번째 저자인지
 #
@@ -30,6 +33,7 @@
   pages: "15148-15153"
   date: "2026-07"
   url: "https://ieeexplore.ieee.org/document/11344820"
+  doi: "10.1109/tvt.2026.3652664"
 
 - type: IJ
   authors: ["J. Kim", "H.-G. Lee", "J. Joung", "Y. Zeng"]
@@ -39,6 +43,7 @@
   number: "4"
   date: "2026-04"
   url: "https://ieeexplore.ieee.org/document/11202741"
+  doi: "10.1109/tvt.2025.3621210"
 
 - type: IJ
   authors: ["J. Kim", "H.-G. Lee", "J. Choi", "C. Yuen", "J. Joung"]
@@ -48,6 +53,7 @@
   number: "4"
   date: "2026-04"
   url: "https://ieeexplore.ieee.org/document/11190086"
+  doi: "10.1109/tvt.2025.3617079"
 
 - type: IJ
   authors: ["J. Kim", "S.-J. Hong", "K. Adachi", "J. Zhao", "E.-R. Jeong", "J. Joung"]
@@ -58,6 +64,7 @@
   pages: "16459-16464"
   date: "2025-10"
   url: "https://ieeexplore.ieee.org/abstract/document/11006380"
+  doi: "10.1109/tvt.2025.3571043"
 
 # 확인: 원본 Publications 페이지는 2024년. Home 페이지와 Crossref(vol. 73 no. 3)는 2025년 3월
 - type: IJ
@@ -69,6 +76,7 @@
   pages: "1638-1651"
   date: "2025-03"
   url: "https://ieeexplore.ieee.org/abstract/document/10666708"
+  doi: "10.1109/tcomm.2024.3455240"
 
 - type: IJ
   authors: ["J. Kim", "J. Oh", "E.-R. Jeong", "J. Joung"]
@@ -79,6 +87,7 @@
   pages: "90-96"
   date: "2024-02"
   url: "https://www.sciencedirect.com/science/article/pii/S2405959523000838?via%3Dihub"
+  doi: "10.1016/j.icte.2023.07.003"
 
 - type: IJ
   authors: ["S. Kim", "H.-G. Lee", "S. Lee", "J. Kim", "J. Joung", "J. Kim"]
@@ -89,6 +98,7 @@
   pages: "109082-109094"
   date: "2023-10"
   url: "https://ieeexplore.ieee.org/document/10271287"
+  doi: "10.1109/access.2023.3321670"
 
 - type: IJ
   authors: ["K. Kim", "J. Kim", "H.-G. Lee", "J. Choi", "J. Fan", "J. Joung"]
@@ -98,6 +108,7 @@
   pages: "34659-34673"
   date: "2023-04"
   url: "https://ieeexplore.ieee.org/document/10092578"
+  doi: "10.1109/access.2023.3264603"
 
 - type: IJ
   authors: ["J. Kim", "H. Yu", "X. Kang", "J. Joung"]
@@ -108,6 +119,8 @@
   pages: "1-20"
   date: "2022-11"
   url: "https://doi.org/10.3390/e24121753"
+  doi: "10.3390/e24121753"
+  pdf: "https://www.mdpi.com/1099-4300/24/12/1753/pdf"
 
 - type: IJ
   authors: ["J. Kim", "J. Choi", "J. Joung", "Y.-C. Liang"]
@@ -118,6 +131,7 @@
   pages: "1820-1824"
   date: "2022-09"
   url: "https://ieeexplore.ieee.org/abstract/document/9795680"
+  doi: "10.1109/lwc.2022.3182968"
 
 - type: IJ
   authors: ["J. Kim", "J. Joung", "K. Lim"]
@@ -128,6 +142,7 @@
   pages: "245-249"
   date: "2022-02"
   url: "https://ieeexplore.ieee.org/abstract/document/9598882"
+  doi: "10.1109/lwc.2021.3124916"
 
 - type: IJ
   authors: ["J. Kim", "W.-Y. Shin", "X. Kang", "H. L. Lee", "J. Joung"]
@@ -138,6 +153,8 @@
   pages: "1-16"
   date: "2020-11"
   url: "https://www.mdpi.com/1099-4300/22/12/1341"
+  doi: "10.3390/e22121341"
+  pdf: "https://www.mdpi.com/1099-4300/22/12/1341/pdf"
 
 
 # ===== DJ 국내학술지 =====
@@ -150,6 +167,7 @@
   number: "7"
   pages: "1058-1068"
   date: "2025-07"
+  doi: "10.7840/kics.2025.50.7.1058"
 
 - type: DJ
   authors: ["J. Kim", "J. Joung"]
@@ -160,6 +178,7 @@
   pages: "1358-1367"
   date: "2024-10"
   url: "https://journal.kics.or.kr/digital-library/101337"
+  doi: "10.7840/kics.2024.49.10.1358"
   award: "우수논문선정"
 
 - type: DJ
@@ -170,6 +189,7 @@
   number: "1"
   pages: "9-20"
   date: "2024-01"
+  doi: "10.5573/ieie.2024.61.1.9"
 
 # 확인: 원본은 Jul. 2022. 47권 10호이고 원본 링크도 J-KICS-202210이므로 10월
 - type: DJ
@@ -181,6 +201,7 @@
   pages: "1457-1467"
   date: "2022-10"
   url: "http://kics.mireene.co.kr/Journal/J-KICS-202210/index.html#page=17"
+  doi: "10.7840/kics.2022.47.10.1457"
 
 - type: DJ
   authors: ["S. Kim", "H.-G. Lee", "S.-M. Lee", "J. Kim", "J. Kim", "J. Joung"]
@@ -192,6 +213,7 @@
   pages: "1381-1397"
   date: "2022-09"
   url: "https://www.kics.or.kr/html/?pmode=BnewJournal&page=1&smode=view&seq=3661&searchValue=&searchTitle=strTitle"
+  doi: "10.7840/kics.2022.47.9.1381"
 
 - type: DJ
   authors: ["J. Kim", "J. Joung", "J. Choi", "J. Kim"]
@@ -213,6 +235,7 @@
   pages: "188-197"
   date: "2022-01"
   url: "http://kics.mireene.co.kr/Journal/J-KICS-202201/index.html#page=192"
+  doi: "10.7840/kics.2022.47.1.188"
 
 
 # ===== IC 국제학회 =====
@@ -224,6 +247,7 @@
   venue: "Proc. Int. Conf. Info. Netw. (ICOIN)"
   location: "Hanoi, Vietnam"
   date: "2026-01"
+  doi: "10.1109/icoin68469.2026.11480626"
 
 - type: IC
   authors: ["J. Kim", "J. Joung"]
@@ -231,6 +255,7 @@
   venue: "Proc. IEEE VTS Asia Pacific Wireless Comm. Symposium (APWCS)"
   location: "Tokyo, Japan"
   date: "2025-08"
+  doi: "10.1109/apwcs67981.2025.11151861"
 
 - type: IC
   authors: ["T. Choi", "J. Kim", "J. Joung"]
@@ -239,6 +264,7 @@
   pages: "427-428"
   location: "Osaka, Japan"
   date: "2025-02"
+  doi: "10.1109/iceic64972.2025.10879602"
 
 - type: IC
   authors: ["J. Kim", "M. G. Sung", "J. Joung"]
@@ -247,6 +273,7 @@
   pages: "85-86"
   location: "Osaka, Japan"
   date: "2025-02"
+  doi: "10.1109/iceic64972.2025.10879671"
 
 - type: IC
   authors: ["J. Kim", "J. Joung"]
@@ -255,6 +282,7 @@
   pages: "80-82"
   location: "Chiang Mai, Thailand"
   date: "2025-01"
+  doi: "10.1109/icoin63865.2025.10992794"
 
 - type: IC
   authors: ["J. Kim", "J. Joung", "J. Choi"]
@@ -263,6 +291,7 @@
   pages: "1355-1357"
   location: "Taipei, Taiwan"
   date: "2024-01"
+  doi: "10.1109/iceic61013.2024.10457166"
 
 - type: IC
   authors: ["T. Choi", "J. Kim", "J. Joung"]
@@ -271,6 +300,7 @@
   pages: "1352-1354"
   location: "Taipei, Taiwan"
   date: "2024-01"
+  doi: "10.1109/iceic61013.2024.10457227"
 
 - type: IC
   authors: ["J. Kim", "J. Joung", "E.-R. Jeong"]
@@ -279,6 +309,7 @@
   pages: "222-224"
   location: "Paris, France"
   date: "2023-07"
+  doi: "10.1109/icufn57995.2023.10201098"
 
 - type: IC
   authors: ["K. Kim", "J. Kim", "H.-G. Lee", "J. Joung"]
@@ -287,6 +318,7 @@
   pages: "294-296"
   location: "Paris, France"
   date: "2023-07"
+  doi: "10.1109/icufn57995.2023.10199773"
 
 - type: IC
   authors: ["H.-G. Lee", "K. Kim", "J. Kim", "J. Joung"]
@@ -303,6 +335,7 @@
   pages: "73-76"
   location: "Singapore"
   date: "2023-02"
+  doi: "10.1109/iceic57457.2023.10049980"
 
 - type: IC
   authors: ["K. Kim", "J. Kim", "J. Joung"]
@@ -312,6 +345,7 @@
   location: "Jeju, South Korea"
   date: "2022-10"
   url: "https://ieeexplore.ieee.org/abstract/document/9952602"
+  doi: "10.1109/ictc55196.2022.9952602"
 
 - type: IC
   authors: ["J. Kim", "J. Joung", "J. Choi", "J. Kim"]
@@ -330,6 +364,7 @@
   location: "Jeju, South Korea"
   date: "2021-01"
   url: "https://drive.google.com/file/d/1KdsCAsKvvj19YsS9b4ZIxAAZqeaQ38dk/view?usp=sharing"
+  pdf: "https://drive.google.com/file/d/1KdsCAsKvvj19YsS9b4ZIxAAZqeaQ38dk/view?usp=sharing"
 
 - type: IC
   authors: ["J. Kim", "Y. Choi", "J. Joung"]
@@ -339,6 +374,7 @@
   location: "Jeju, South Korea"
   date: "2021-01"
   url: "https://drive.google.com/file/d/1HCFQOQ6fZjOXgwT2he_EN8QZV-ueGTO1/view?usp=sharing"
+  pdf: "https://drive.google.com/file/d/1HCFQOQ6fZjOXgwT2he_EN8QZV-ueGTO1/view?usp=sharing"
 
 
 # ===== DC 국내학회 =====

@@ -1,0 +1,22 @@
+{%- assign p = include.p -%}{%- assign d = p.date | append: "" -%}
+{%- assign mon = "jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec" | split: "," -%}{%- assign m = d | slice: 5, 2 | plus: 0 | minus: 1 -%}
+{%- assign o = "{" -%}{%- assign c = "}" -%}
+{%- assign title = p.title | replace: "&", "\&" | replace: "%", "\%" | replace: "_", "\_" | replace: "#", "\#" -%}
+{%- assign venue = p.venue | replace: "&", "\&" | replace: "%", "\%" | replace: "_", "\_" | replace: "#", "\#" -%}
+{%- if p.type == "IJ" or p.type == "DJ" -%}{%- assign kind = "article" -%}{%- assign field = "journal" -%}{%- else -%}{%- assign kind = "inproceedings" -%}{%- assign field = "booktitle" -%}{%- endif -%}
+@{{ kind }}{{ o }}JKim{{ d | slice: 0, 4 }}{{ include.label }},
+  author = {{ o }}{{ p.authors | join: " and " }}{{ c }},
+  title = {{ o }}{{ o }}{{ title }}{{ c }}{{ c }},
+  {{ field }} = {{ o }}{{ venue }}{{ c }},
+{%- if p.volume %}
+  volume = {{ o }}{{ p.volume }}{{ c }},{% endif -%}
+{%- if p.number %}
+  number = {{ o }}{{ p.number }}{{ c }},{% endif -%}
+{%- if p.pages %}
+  pages = {{ o }}{{ p.pages | replace: "–", "-" | replace: "-", "--" }}{{ c }},{% endif -%}
+{%- if p.location %}
+  address = {{ o }}{{ p.location }}{{ c }},{% endif %}
+  month = {{ mon[m] }},
+  year = {{ o }}{{ d | slice: 0, 4 }}{{ c }}{% if p.doi %},
+  doi = {{ o }}{{ p.doi }}{{ c }}{% endif %}
+}

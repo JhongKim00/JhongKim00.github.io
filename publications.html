@@ -2,14 +2,28 @@
 layout: default
 title: Publications
 permalink: /publications/
+script: /assets/js/publications.js
 ---
 <h1>Publications</h1>
-{%- assign heads = "IJ:International journals,DJ:Domestic journals,IC:International conferences,DC:Domestic conferences,PT:Patents" | split: "," %}
-<ul class="toc">
-{%- for h in heads -%}{%- assign t = h | split: ":" -%}{%- assign n = site.data.publications | where: "type", t[0] | size %}
-<li><a href="#{{ t[0] }}">{{ t[1] }}</a> {{ n }}</li>
+<ul class="toc" id="toc">
+{%- for t in site.data.types -%}{%- assign n = site.data.publications | where: "type", t.code | size %}
+<li><a href="#{{ t.code }}">{{ t.name }}</a> {{ n }}</li>
 {%- endfor %}
 </ul>
-{% for h in heads -%}{%- assign t = h | split: ":" -%}{%- assign type = t[0] -%}{%- assign heading = t[1] -%}
-{% include section.html type=type heading=heading %}
+<form class="filter" id="filter" role="search" hidden>
+  <div class="types" role="group" aria-label="Type">
+    <button class="btn" type="button" data-t="" aria-pressed="true">All <span>{{ site.data.publications.size }}</span></button>
+{%- for t in site.data.types -%}{%- assign n = site.data.publications | where: "type", t.code | size %}
+    <button class="btn" type="button" data-t="{{ t.code }}" aria-pressed="false">{{ t.name }} <span>{{ n }}</span></button>
+{%- endfor %}
+  </div>
+  <div class="fields">
+    <input type="search" name="q" placeholder="Search title, author, venue" aria-label="Search title, author, venue" autocomplete="off">
+    <select name="year" aria-label="Year"><option value="">All years</option></select>
+    <button class="btn" type="reset" hidden>Clear</button>
+  </div>
+  <p class="status" role="status"></p>
+</form>
+{% for t in site.data.types %}
+{% include section.html type=t.code heading=t.name %}
 {% endfor %}

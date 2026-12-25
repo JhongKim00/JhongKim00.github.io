@@ -1,0 +1,6 @@
+{%- assign me = site.data.profile -%}
+<h1>{{ me.name | escape }}</h1>
+<p>{{ me.position | escape }}<br>
+{{ me.department | escape }}<br>
+<a href="{{ me.lab_url | escape }}">{{ me.lab | escape }}</a></p>
+<p class="links"><a href="mailto:{{ me.email }}">{{ me.email }}</a> <a href="{{ me.scholar | escape }}">Google Scholar</a>

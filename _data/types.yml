@@ -1,0 +1,6 @@
+# 유형 코드와 화면 표시 이름 (표시 순서대로)
+- {code: IJ, name: International journals}
+- {code: DJ, name: Domestic journals}
+- {code: IC, name: International conferences}
+- {code: DC, name: Domestic conferences}
+- {code: PT, name: Patents}

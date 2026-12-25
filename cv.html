@@ -1,0 +1,14 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+---
+<div class="cv">
+{% include intro.html %} <a href="{{ me.homepage }}/">{{ me.homepage | remove: "https://" }}</a></p>
+<p class="screen"><a class="btn" href="{{ '/assets/Jaehong_Kim_CV.pdf' | relative_url }}">Download PDF</a></p>
+
+{% include profile_sections.html %}
+{% for t in site.data.types %}
+{% include section.html type=t.code heading=t.name cv=true %}
+{% endfor %}
+</div>

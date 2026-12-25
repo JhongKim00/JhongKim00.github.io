@@ -38,3 +38,28 @@ p{margin:0 0 12px}
 .intro{grid-template-columns:1fr;gap:20px}.intro img{width:160px}
 .edu{grid-template-columns:1fr;gap:0}.edu dd{margin-bottom:12px}
 .pubs li{grid-template-columns:44px 1fr}h1{font-size:28px}}
+[hidden]{display:none!important}
+.btn{display:inline-block;font:inherit;font-size:14px;line-height:1.4;padding:3px 10px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--link);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--link)}
+.btn:focus-visible,.fields :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.btn[aria-pressed]{color:var(--fg)}.btn[aria-pressed] span{color:var(--muted)}
+.btn[aria-pressed=true],.btn[aria-pressed=true] span{background:var(--link);border-color:var(--link);color:var(--bg)}
+.buttons{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.buttons .btn{font-size:13px;padding:1px 8px}
+.types,.fields{display:flex;flex-wrap:wrap;gap:8px}
+.fields{margin-top:12px}
+.fields input,.fields select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.fields input{flex:1 1 240px;min-width:0}
+.status{color:var(--muted);font-size:15px;margin:12px 0 0}
+.status:empty{display:none}
+@page{size:A4;margin:16mm 17mm 18mm;@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif;color:#666}}
+@media print{
+:root{--bg:#fff;--fg:#111;--muted:#444;--line:#bbb;--link:#14539a;color-scheme:light}
+header.site,.screen,.filter,.buttons{display:none}
+main{max-width:none;padding:0}
+body{font-size:9.5pt;line-height:1.42}
+h1{font-size:20pt;margin-bottom:6pt}h2{font-size:12pt;margin:14pt 0 5pt;padding-bottom:2pt;border-bottom:1px solid var(--line);break-after:avoid}
+.authors,.venue,.count,.award{font-size:9pt}.no{font-size:9pt;line-height:1.5}
+.pubs li{grid-template-columns:36pt 1fr;padding:3pt 0;break-inside:avoid}
+.edu{grid-template-columns:110pt 1fr;gap:3pt 10pt}
+.title a{color:var(--fg);text-decoration:none}ul{margin:0;padding-left:14pt}}

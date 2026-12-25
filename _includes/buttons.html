@@ -1,0 +1,11 @@
+{%- comment -%} 논문별 버튼. 값이 있는 것만 표시. BibTeX는 특허를 뺀 모든 논문에서 자동 생성(복사는 JS가 처리) {%- endcomment -%}
+{%- assign p = include.p -%}
+{%- if p.type != "PT" or p.doi or p.pdf or p.code %}
+<span class="buttons">
+{%- if p.pdf %}<a class="btn" href="{{ p.pdf | escape }}">PDF</a>{% endif -%}
+{%- if p.doi %}<a class="btn" href="https://doi.org/{{ p.doi | escape }}">DOI</a>{% endif -%}
+{%- if p.code %}<a class="btn" href="{{ p.code | escape }}">Code</a>{% endif -%}
+{%- if p.type != "PT" -%}{%- capture bib -%}{%- include bibtex.html p=p label=include.label -%}{%- endcapture -%}
+<button class="btn" type="button" hidden data-bib="{{ bib | escape }}">BibTeX</button>{%- endif -%}
+</span>
+{%- endif -%}

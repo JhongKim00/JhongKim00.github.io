@@ -1,3 +1,4 @@
+{%- comment -%} 한 유형의 실적 목록. include.type, include.heading, include.cv(연도 구분과 버튼 없이) {%- endcomment -%}
 {%- include sorted.html types=include.type -%}
 {%- assign total = order.size -%}
 {%- assign first = 0 -%}
@@ -6,19 +7,24 @@
 {%- assign a1 = p.authors | first -%}
 {%- if p.me == 1 -%}{%- assign first = first | plus: 1 -%}{%- elsif p.me == nil and a1 == site.author_short -%}{%- assign first = first | plus: 1 -%}{%- endif -%}
 {%- endfor %}
-<section id="{{ include.type }}">
+<section id="{{ include.type }}"{% unless include.cv %} data-type="{{ include.type }}"{% endunless %}>
 <h2>{{ include.heading }} <span class="count">{{ total }}{% if include.type != "PT" %} · {{ first }} as first author{% endif %}</span></h2>
+{%- if include.cv %}
+<ol class="pubs">
+{%- endif -%}
 {%- assign year = "" -%}
 {%- for k in order -%}
 {%- assign i = k | split: "_" | last | plus: 0 -%}{%- assign p = site.data.publications[i] -%}
 {%- assign y = k | slice: 0, 4 -%}
-{%- if y != year -%}
-{%- unless forloop.first %}</ol>{% endunless %}
-<h3>{{ y }}</h3>
+{%- if y != year and include.cv == nil -%}
+{%- unless forloop.first %}</ol></div>{% endunless %}
+<div data-year="{{ y }}"><h3>{{ y }}</h3>
 <ol class="pubs">
 {%- assign year = y -%}
-{%- endif %}
-<li><span class="no">{% if include.type != "PT" %}{{ include.type }}{% endif %}{{ total | minus: forloop.index0 }}</span><div>{% include pub.html p=p %}</div></li>
-{%- if forloop.last %}</ol>{% endif -%}
+{%- endif -%}
+{%- assign no = total | minus: forloop.index0 -%}
+{%- capture label -%}{% if include.type != "PT" %}{{ include.type }}{% endif %}{{ no }}{%- endcapture %}
+<li><span class="no">{{ label }}</span><div>{% include pub.html p=p %}{% unless include.cv %}{% include buttons.html p=p label=label %}{% endunless %}</div></li>
+{%- if forloop.last %}</ol>{% unless include.cv %}</div>{% endunless %}{% endif -%}
 {%- endfor %}
 </section>
